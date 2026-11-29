@@ -57,12 +57,12 @@
     }
 
     section {
-      padding: 90px 0;
+      padding: 72px 0;
     }
 
     .section-title {
       text-align: center;
-      font-size: clamp(2rem, 4vw, 3rem);
+      font-size: clamp(1.9rem, 3vw, 2.45rem);
       color: var(--dark);
       font-weight: 800;
       margin-bottom: 18px;
@@ -180,7 +180,7 @@
     }
 
     .hero {
-      min-height: 86vh;
+      min-height: 78vh;
       background:
         linear-gradient(100deg, rgba(0, 42, 33, 0.86), rgba(0, 60, 47, 0.74) 48%, rgba(4, 119, 184, 0.42)),
         url("hero-solar-city.png");
@@ -220,7 +220,7 @@
 
     .hero h1 {
       color: #fff;
-      font-size: clamp(2.45rem, 4.7vw, 4.35rem);
+      font-size: clamp(2.2rem, 4vw, 3.9rem);
       line-height: 1.08;
       margin-bottom: 24px;
       font-weight: 800;
@@ -363,7 +363,7 @@
 
     .about-content h3 {
       color: var(--dark);
-      font-size: 2.4rem;
+      font-size: 2rem;
       line-height: 1.2;
       margin-bottom: 24px;
       letter-spacing: 0;
@@ -477,7 +477,7 @@
     }
 
     .pm-wrapper h2 {
-      font-size: clamp(2rem, 4vw, 3rem);
+      font-size: clamp(1.9rem, 3vw, 2.45rem);
       margin-bottom: 24px;
       letter-spacing: 0;
     }
@@ -775,10 +775,521 @@
         width: 100%;
       }
     }
-  </style>
+  
+/* ===== V2 REFINEMENTS ===== */
+
+.stats-section {
+  background: #ffffff;
+  padding: 24px 0 10px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.stat-card {
+  text-align: center;
+  padding: 24px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid #edf1f1;
+}
+
+.stat-card h3 {
+  font-size: 2.1rem;
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+
+.stat-card p {
+  font-size: 0.95rem;
+}
+
+.gallery-section {
+  background: var(--light);
+  padding-top: 55px;
+  padding-bottom: 55px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 22px;
+}
+
+.gallery-card {
+  border-radius: 22px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+}
+
+.gallery-card img {
+  height: 185px;
+  object-fit: cover;
+}
+
+.gallery-content {
+  padding: 16px 18px 18px;
+}
+
+.gallery-content h3 {
+  font-size: 1.05rem;
+  color: var(--dark);
+  margin-bottom: 4px;
+}
+
+.testimonial-section {
+  background: #ffffff;
+}
+
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.testimonial-card {
+  background: var(--light);
+  padding: 28px;
+  border-radius: 20px;
+}
+
+.stars {
+  color: #ffc928;
+  margin-bottom: 14px;
+}
+
+.map-section {
+  background: var(--light);
+  padding-top: 30px;
+}
+
+.map-wrapper {
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.whatsapp-float {
+  position: fixed;
+  width: 60px;
+  height: 60px;
+  bottom: 22px;
+  right: 22px;
+  background: #25d366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.18);
+}
+
+.whatsapp-float img {
+  width: 32px;
+  height: 32px;
+}
+
+@media (max-width: 992px) {
+
+  .stats-grid,
+  .gallery-grid,
+  .testimonial-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+
+@media (max-width: 768px) {
+
+  .stats-grid,
+  .gallery-grid,
+  .testimonial-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* =========================
+   SCROLLING TESTIMONIALS
+========================= */
+
+.testimonial-section {
+  background: #ffffff;
+}
+
+.testimonial-slider {
+  overflow: hidden;
+  position: relative;
+}
+
+.testimonial-track {
+  display: flex;
+  gap: 22px;
+  width: max-content;
+  animation: scrollTestimonials 32s linear infinite;
+}
+
+.testimonial-track:hover {
+  animation-play-state: paused;
+}
+
+.testimonial-card {
+  min-width: 340px;
+  max-width: 340px;
+  background: var(--light);
+  border-radius: 22px;
+  padding: 28px;
+  flex-shrink: 0;
+}
+
+.testimonial-card p {
+  color: var(--text);
+  line-height: 1.7;
+}
+
+.testimonial-card h4 {
+  margin-top: 18px;
+  color: var(--dark);
+}
+
+.testimonial-card span {
+  color: #6b7280;
+  font-size: 0.95rem;
+}
+
+.stars {
+  color: #ffc928;
+  margin-bottom: 16px;
+  font-size: 1.1rem;
+}
+
+@keyframes scrollTestimonials {
+
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 768px) {
+
+  .testimonial-card {
+    min-width: 280px;
+    max-width: 280px;
+  }
+}
+
+
+/* =========================
+   FLOATING CONSULTATION BUTTON
+========================= */
+
+.consultation-float {
+  position: fixed;
+  right: 0;
+  top: 42%;
+  transform: translateY(-50%);
+  background: linear-gradient(180deg, #9acd32, #8dbd2b);
+  color: #0f3b2e;
+  padding: 18px 12px;
+  border-radius: 18px 0 0 18px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.16);
+  z-index: 999;
+  transition: 0.3s ease;
+}
+
+.consultation-float:hover {
+  background: linear-gradient(180deg, #a7d93a, #95c531);
+}
+
+/* =========================
+   SCROLL TO TOP BUTTON
+========================= */
+
+.scroll-top {
+  position: fixed;
+  left: 22px;
+  bottom: 24px;
+  width: 58px;
+  height: 58px;
+  background: #9acd32;
+  color: #102b21;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  font-weight: bold;
+  text-decoration: none;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.18);
+  z-index: 999;
+  transition: 0.3s ease;
+}
+
+.scroll-top:hover {
+  transform: translateY(-3px);
+}
+
+@media (max-width: 768px) {
+
+  .consultation-float {
+    right: 14px;
+    top: auto;
+    bottom: 110px;
+    writing-mode: initial;
+    transform: none;
+    border-radius: 999px;
+    padding: 12px 18px;
+    font-size: 0.88rem;
+  }
+
+  .scroll-top {
+    width: 52px;
+    height: 52px;
+    left: 16px;
+    bottom: 20px;
+  }
+}
+
+
+
+/* =========================
+   SOLAR QUOTE MODAL
+========================= */
+
+.quote-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  z-index: 2000;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.quote-modal-content {
+  background: #fff;
+  width: min(520px, 100%);
+  border-radius: 28px;
+  padding: 34px;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.22);
+}
+
+.quote-close {
+  position: absolute;
+  right: 18px;
+  top: 10px;
+  font-size: 2rem;
+  cursor: pointer;
+  color: #444;
+}
+
+.quote-modal-content h2 {
+  color: var(--dark);
+  margin-bottom: 22px;
+}
+
+.quote-form {
+  display: grid;
+  gap: 16px;
+}
+
+.quote-form input,
+.quote-form textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 15px 16px;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.quote-form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.quote-submit {
+  border: none;
+  background: var(--primary);
+  color: #fff;
+  padding: 16px;
+  border-radius: 999px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.quote-submit:hover {
+  background: var(--secondary);
+}
+
+
+
+/* =========================
+   SOLAR CALCULATOR FLOAT
+========================= */
+
+.calculator-float {
+  position: fixed;
+  right: 0;
+  top: 42%;
+  transform: translateY(-50%);
+  background: linear-gradient(180deg, #9acd32, #8dbd2b);
+  color: #102b21;
+  padding: 18px 12px;
+  border-radius: 18px 0 0 18px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  writing-mode: vertical-rl;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.16);
+  z-index: 999;
+}
+
+/* =========================
+   CALCULATOR MODAL
+========================= */
+
+.calculator-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 3000;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.calculator-content {
+  background: #fff;
+  width: min(580px, 100%);
+  border-radius: 28px;
+  padding: 36px;
+  position: relative;
+}
+
+.calc-close {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+.calculator-content h2 {
+  margin-bottom: 12px;
+}
+
+.calculator-content p {
+  color: #64748b;
+  margin-bottom: 28px;
+}
+
+.calc-form {
+  display: grid;
+  gap: 18px;
+}
+
+.calc-form input {
+  width: 100%;
+  padding: 15px 16px;
+  border-radius: 14px;
+  border: 1px solid #d7dde2;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.calc-btn {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  padding: 16px;
+  border-radius: 999px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.calc-result {
+  margin-top: 28px;
+  background: #f5f7f7;
+  border-radius: 20px;
+  padding: 24px;
+  display: none;
+}
+
+.calc-result h3 {
+  margin-bottom: 18px;
+}
+
+.calc-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 18px;
+}
+
+.calc-item {
+  background: #fff;
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.calc-item span {
+  display: block;
+  color: #64748b;
+  margin-bottom: 8px;
+}
+
+.calc-item strong {
+  font-size: 1.3rem;
+  color: var(--primary);
+}
+
+.calc-whatsapp {
+  display: inline-block;
+  margin-top: 24px;
+  background: #25d366;
+  color: #fff;
+  padding: 14px 22px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+@media(max-width:768px){
+
+  .calculator-float{
+    top:auto;
+    bottom:110px;
+    right:14px;
+    transform:none;
+    writing-mode:initial;
+    border-radius:999px;
+    padding:12px 18px;
+  }
+
+  .calc-grid{
+    grid-template-columns:1fr;
+  }
+}
+
+</style>
 </head>
 
-<body>
+<body id="top">
   <header>
     <div class="container navbar">
       <a href="#" class="brand">
@@ -795,8 +1306,7 @@
         <ul>
           <li><a href="#about">About</a></li>
           <li><a href="#services">Services</a></li>
-          <li><a href="#process">Process</a></li>
-          <li><a href="#pm-surya">PM Surya Ghar</a></li>
+                    <li><a href="#pm-surya">PM Surya Ghar</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
@@ -813,11 +1323,11 @@
         <h1>Reliable Rooftop Solar Solutions for Homes and Businesses</h1>
         <p>
           Plan, install, and maintain rooftop solar systems with compliant
-          equipment, practical engineering, and local support from AndhraPradesh.
+          equipment, practical engineering, and local support from Nellore.
         </p>
         <div class="hero-actions">
-          <a href="tel:+919347116662" class="btn-primary">Call Now</a>
-          <a href="#contact" class="btn-secondary">Request Consultation</a>
+          
+          <a href="#" class="btn-secondary" onclick="openQuoteModal()">Request Consultation</a>
         </div>
       </div>
 
@@ -850,7 +1360,34 @@
     </div>
   </section>
 
-  <section id="about">
+  
+<section class="stats-section">
+  <div class="container stats-grid">
+
+    <div class="stat-card">
+      <h3>10+</h3>
+      <p>Residential Installations</p>
+    </div>
+
+    <div class="stat-card">
+      <h3>50KW+</h3>
+      <p>Installed Capacity</p>
+    </div>
+
+    <div class="stat-card">
+      <h3>100%</h3>
+      <p>Customer Assistance</p>
+    </div>
+
+    <div class="stat-card">
+      <h3>AP</h3>
+      <p>Andhra Pradesh Coverage</p>
+    </div>
+
+  </div>
+</section>
+
+<section id="about">
     <div class="container about-grid">
       <div class="about-image">
         <img
@@ -897,7 +1434,50 @@
     </div>
   </section>
 
-  <section class="services" id="services">
+  
+<section class="gallery-section" id="gallery">
+
+  <div class="container">
+
+    <h2 class="section-title">Recent Installations</h2>
+
+    <p class="section-subtitle">
+      Residential rooftop solar installations across Andhra Pradesh.
+    </p>
+
+    <div class="gallery-grid">
+
+      <div class="gallery-card">
+        <img src="gallery-1.png" alt="Residential Solar">
+        <div class="gallery-content">
+          <h3>3KW Residential Rooftop</h3>
+          <p>Nellore</p>
+        </div>
+      </div>
+
+      <div class="gallery-card">
+        <img src="gallery-2.png" alt="Home Solar">
+        <div class="gallery-content">
+          <h3>5KW Home Solar</h3>
+          <p>Independent House</p>
+        </div>
+      </div>
+
+      <div class="gallery-card">
+        <img src="gallery-3.png" alt="Solar Panels">
+        <div class="gallery-content">
+          <h3>Grid Connected Solar</h3>
+          <p>Residential Installation</p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="services" id="services">
     <div class="container">
       <h2 class="section-title">Our Services</h2>
       <p class="section-subtitle">
@@ -940,43 +1520,6 @@
     </div>
   </section>
 
-  <section id="process">
-    <div class="container">
-      <h2 class="section-title">Our Installation Process</h2>
-      <p class="section-subtitle">
-        A simple workflow so customers know what happens at each step.
-      </p>
-
-      <div class="process-grid">
-        <div class="process-card">
-          <div class="process-number">1</div>
-          <h4>Site Survey</h4>
-          <p>Measure roof area, shade, structure condition, and cable route.</p>
-        </div>
-        <div class="process-card">
-          <div class="process-number">2</div>
-          <h4>System Design</h4>
-          <p>Recommend capacity, equipment, layout, and installation approach.</p>
-        </div>
-        <div class="process-card">
-          <div class="process-number">3</div>
-          <h4>Procurement</h4>
-          <p>Arrange solar modules, inverter, mounting structure, and protection items.</p>
-        </div>
-        <div class="process-card">
-          <div class="process-number">4</div>
-          <h4>Installation</h4>
-          <p>Complete mounting, wiring, earthing, and safety checks on site.</p>
-        </div>
-        <div class="process-card">
-          <div class="process-number">5</div>
-          <h4>Support</h4>
-          <p>Assist with handover, documentation, service, and maintenance needs.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section id="pm-surya">
     <div class="container">
       <div class="pm-wrapper">
@@ -996,86 +1539,182 @@
     </div>
   </section>
 
-  <section class="contact" id="contact">
-    <div class="container">
-      <h2 class="section-title">Contact Us</h2>
-      <p class="section-subtitle">
-        Reach out for rooftop solar consultation and installation inquiries.
-      </p>
+  
 
-      <div class="contact-grid">
-        <div class="contact-card">
-          <h3>Get in Touch</h3>
-          <div class="contact-item">
-            <span>Phone</span>
-            <a href="tel:+919347116662">+91 9347116662</a>
-          </div>
-          <div class="contact-item">
-            <span>Email</span>
-            <a href="mailto:goldensmartsolar@gmail.com">goldensmartsolar@gmail.com</a>
-          </div>
-          <div class="contact-item">
-            <span>Registered Office</span>
-            <p>
-              9-140, NH-16, Buja Buja Nellore,<br>
-              Andhra Pradesh, SPSR Nellore - 524004
-            </p>
-          </div>
-          <div class="contact-item">
-            <span>GST Number</span>
-            <p>37AAMCG6000B1Z1</p>
-          </div>
-        </div>
+<section class="testimonial-section">
 
-        <div class="contact-card">
-          <h3>Request Consultation</h3>
-          <form class="contact-form" action="mailto:goldensmartsolar@gmail.com" method="post" enctype="text/plain">
-            <input type="text" name="name" placeholder="Your Name" required>
-            <input type="tel" name="phone" placeholder="Phone Number" required>
-            <input type="email" name="email" placeholder="Email Address">
-            <textarea name="message" placeholder="Tell us about your solar requirement"></textarea>
-            <button type="submit">Submit Inquiry</button>
-          </form>
-        </div>
-      </div>
-    </div>
-  </section>
+  <div class="container">
 
-  <footer>
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <h3>Golden Smart Green Energy Solution Pvt. Ltd.</h3>
+    <h2 class="section-title">Customer Feedback</h2>
+
+    <p class="section-subtitle">
+      Trusted rooftop solar installation and support services.
+    </p>
+
+    <div class="testimonial-slider">
+
+      <div class="testimonial-track">
+
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
           <p>
-            Andhra Pradesh-based solar company helping customers plan, install, and
-            maintain rooftop solar systems with reliable local support.
+            “Professional installation and smooth coordination throughout the process.”
+          </p>
+          <h4>Ramesh Kumar</h4>
+          <span>Nellore</span>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>
+            “Good rooftop planning and proper support during installation.”
+          </p>
+          <h4>Srinivas Rao</h4>
+          <span>Residential Customer</span>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>
+            “Clean work execution and helpful guidance for solar usage.”
+          </p>
+          <h4>Harika</h4>
+          <span>Homeowner</span>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>
+            “Very supportive team and neat rooftop installation quality.”
+          </p>
+          <h4>Mahesh</h4>
+          <span>Nellore</span>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>
+            “Installation completed smoothly and explained net metering clearly.”
+          </p>
+          <h4>Sowmya</h4>
+          <span>Residential User</span>
+        </div>
+
+        <!-- Duplicate for smooth loop -->
+
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>
+            “Professional installation and smooth coordination throughout the process.”
+          </p>
+          <h4>Ramesh Kumar</h4>
+          <span>Nellore</span>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>
+            “Good rooftop planning and proper support during installation.”
+          </p>
+          <h4>Srinivas Rao</h4>
+          <span>Residential Customer</span>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<section class="contact map-section" id="contact">
+
+  <div class="container">
+
+    <h2 class="section-title">Visit Our Office & Contact Us</h2>
+
+    <p class="section-subtitle">
+      Reach out for rooftop solar consultation and installation inquiries.
+    </p>
+
+    <div class="contact-grid">
+
+      <div class="map-wrapper">
+
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3864.620258795045!2d79.9408085!3d14.391369399999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a4cf30056819d73%3A0x60c6d7f0b865450e!2sGolden%20smart%20green%20energy%20solutions%20pvt%20Ltd!5e0!3m2!1sen!2sin!4v1780424846448!5m2!1sen!2sin"
+          width="100%"
+          height="100%"
+          style="border:0; min-height:520px;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+
+      </div>
+
+      <div class="contact-card">
+
+        <h3>Get in Touch</h3>
+
+        <div class="contact-item">
+          <span>Phone</span>
+          <a href="tel:+919347116662">+91 9347116662</a>
+        </div>
+
+        <div class="contact-item">
+          <span>Email</span>
+          <a href="mailto:goldensmartsolar@gmail.com">goldensmartsolar@gmail.com</a>
+        </div>
+
+        <div class="contact-item">
+          <span>Registered Office</span>
+          <p>
+            9-140, NH-16, Buja Buja Nellore,<br>
+            Andhra Pradesh, SPSR Nellore - 524004
           </p>
         </div>
 
-        <div class="footer-links">
-          <h4>Quick Links</h4>
-          <ul>
-            <li><a href="#about">About</a></li>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#process">Process</a></li>
-            <li><a href="#pm-surya">PM Surya Ghar</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
+        <div class="contact-item">
+          <span>GST Number</span>
+          <p>37AAMCG6000B1Z1</p>
         </div>
 
-        <div class="footer-contact">
-          <h4>Contact Info</h4>
-          <p>Phone: +91 9347116662</p>
-          <p>Email: goldensmartsolar@gmail.com</p>
-          <p>Location: Nellore, Andhra Pradesh</p>
-        </div>
       </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+  
+<footer>
+  <div class="container">
+
+    <div style="text-align:center;">
+
+      <h3 style="color:#fff; margin-bottom:14px;">
+        Golden Smart Green Energy Solution Pvt. Ltd.
+      </h3>
+
+      <p>
+        Residential rooftop solar solutions across Andhra Pradesh.
+      </p>
 
       <div class="footer-bottom">
         © 2026 Golden Smart Green Energy Solution Pvt. Ltd. All Rights Reserved.
       </div>
+
     </div>
-  </footer>
+
+  </div>
+</footer>
+
 
   <script>
     function toggleMenu() {
@@ -1085,5 +1724,234 @@
       button.setAttribute("aria-expanded", String(isOpen));
     }
   </script>
+
+<a
+  href="https://wa.me/919347116662"
+  class="whatsapp-float"
+  target="_blank">
+
+  <img
+    src="https://cdn-icons-png.flaticon.com/512/733/733585.png"
+    alt="WhatsApp">
+
+</a>
+
+
+
+
+<!-- Scroll To Top -->
+<a href="#top" class="scroll-top">
+  ↑
+</a>
+
+
+
+
+
+<!-- Quote Modal -->
+<div class="quote-modal" id="quoteModal">
+
+  <div class="quote-modal-content">
+
+    <span class="quote-close" onclick="closeQuoteModal()">&times;</span>
+
+    <h2>Get Solar Quote</h2>
+
+    <div class="quote-form">
+
+      <input type="text" id="quoteName" placeholder="Your Name">
+
+      <input type="tel" id="quotePhone" placeholder="Phone Number">
+
+      <textarea id="quoteRequirement" placeholder="Tell us about your solar requirement"></textarea>
+
+      <button class="quote-submit" onclick="sendQuoteWhatsApp()">
+        Submit Inquiry
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+function openQuoteModal() {
+  document.getElementById('quoteModal').style.display = 'flex';
+}
+
+function closeQuoteModal() {
+  document.getElementById('quoteModal').style.display = 'none';
+}
+
+window.addEventListener('click', function(e) {
+  const modal = document.getElementById('quoteModal');
+
+  if (e.target === modal) {
+    modal.style.display = 'none';
+  }
+});
+
+function sendQuoteWhatsApp() {
+
+  const name = document.getElementById('quoteName').value;
+  const phone = document.getElementById('quotePhone').value;
+  const requirement = document.getElementById('quoteRequirement').value;
+
+  const message =
+`Hi Golden Smart Green Energy Solution,
+
+Name: ${name}
+Phone: ${phone}
+Requirement: ${requirement}`;
+
+  const url =
+`https://wa.me/919347116662?text=${encodeURIComponent(message)}`;
+
+  window.open(url, '_blank');
+}
+
+</script>
+
+
+
+<!-- Solar Savings Calculator Floating Button -->
+<a href="#" class="calculator-float" onclick="openCalculator()">
+  Solar Savings Calculator
+</a>
+
+<!-- Calculator Modal -->
+<div class="calculator-modal" id="calculatorModal">
+
+  <div class="calculator-content">
+
+    <span class="calc-close" onclick="closeCalculator()">&times;</span>
+
+    <h2>Solar Savings Calculator</h2>
+
+    <p>
+      Enter your approximate monthly electricity bill to estimate suitable solar capacity and yearly savings.
+    </p>
+
+    <div class="calc-form">
+
+      <input
+        type="number"
+        id="monthlyBill"
+        placeholder="Enter Monthly Electricity Bill (₹)">
+
+      <button class="calc-btn" onclick="calculateSolar()">
+        Calculate Savings
+      </button>
+
+    </div>
+
+    <div class="calc-result" id="calcResult">
+
+      <h3>Your Estimated Solar Requirement</h3>
+
+      <div class="calc-grid">
+
+        <div class="calc-item">
+          <span>Recommended System</span>
+          <strong id="systemSize">3KW</strong>
+        </div>
+
+        <div class="calc-item">
+          <span>Annual Savings</span>
+          <strong id="annualSavings">₹30,000</strong>
+        </div>
+
+        <div class="calc-item">
+          <span>Roof Space Required</span>
+          <strong id="roofSpace">240 sqft</strong>
+        </div>
+
+        <div class="calc-item">
+          <span>Subsidy Eligibility</span>
+          <strong>PM Surya Ghar Eligible</strong>
+        </div>
+
+      
+<p style="margin-top:18px;font-size:0.85rem;color:#64748b;line-height:1.6;">
+*Estimated values may vary based on electricity usage, roof area,
+DISCOM approval, and installation conditions.
+</p>
+
+
+      <a
+        href="#"
+        class="calc-whatsapp"
+        id="whatsappCalcBtn"
+        target="_blank">
+        Talk To Expert
+      </a>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+function openCalculator(){
+  document.getElementById('calculatorModal').style.display='flex';
+}
+
+function closeCalculator(){
+  document.getElementById('calculatorModal').style.display='none';
+}
+
+window.addEventListener('click', function(e){
+
+  const modal=document.getElementById('calculatorModal');
+
+  if(e.target===modal){
+    modal.style.display='none';
+  }
+});
+
+function calculateSolar(){
+
+  const bill=parseInt(document.getElementById('monthlyBill').value);
+
+  if(!bill || bill<=0){
+    alert('Please enter a valid electricity bill amount');
+    return;
+  }
+
+  let kw=Math.max(1, Math.round(bill/1400));
+  let savings=kw*14000;
+  let roof=kw*90;
+
+  document.getElementById('systemSize').innerText=kw+' KW';
+  document.getElementById('annualSavings').innerText='₹'+savings.toLocaleString();
+  document.getElementById('roofSpace').innerText=roof+' sqft';
+
+  document.getElementById('calcResult').style.display='block';
+
+  const message=
+`Hi Golden Smart Green Energy Solution,
+
+I used the Solar Savings Calculator.
+
+Monthly Electricity Bill: ₹${bill}
+Recommended System: ${kw} KW
+Estimated Savings: ₹${savings}/year
+
+I would like to know more details.`;
+
+  const url=
+`https://wa.me/919347116662?text=${encodeURIComponent(message)}`;
+
+  document.getElementById('whatsappCalcBtn').href=url;
+}
+
+</script>
+
 </body>
+
+
 </html>
